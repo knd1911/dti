@@ -67,4 +67,4 @@ Identité : bleu `#079DD8`, rouge `#E31B2B`, blanc, bleu nuit. Blog : non inclus
 - Admin non modifié.
 - v12.1 : en mobile, étiquettes et puces décoratives masquées (kicker, eyebrows, tags, puces du hero, légende de photo).
 - v12.2 : menu mobile (onglets + tiroir Plus) aux libellés plus grands, plus gras et plus contrastés ; onglet actif en bleu avec soulignement rouge.
-# dti
+- v12.3 : correctif défilement mobile (html/body ne sont plus des conteneurs de scroll, loader avec délai de sécurité, transitions de page retirées, carrousels n'interceptent plus le glissement vertical, déverrouillage au retour arrière).

@@ -251,5 +251,12 @@
     });
   }
 
+  // Retour arrière / cache de navigation : jamais de page verrouillée
+  window.addEventListener('pageshow', () => {
+    $$('dialog[open]').forEach(d => { try { d.close(); } catch (_) { d.removeAttribute('open'); } });
+    document.documentElement.classList.remove('sheet-open');
+    document.body.classList.remove('kbd-open');
+  });
+
   icons();
 })();

@@ -36,6 +36,7 @@
     },wait);
   }
 
+  setTimeout(function(){loaded=true;},2500); /* sécurité : ne jamais bloquer l'écran si une ressource externe tarde */
   if(document.readyState==='complete'){loaded=true;}
   else{window.addEventListener('load',function(){loaded=true;},{once:true});}
 })();

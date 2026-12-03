@@ -110,14 +110,12 @@ dialog.sheet::backdrop{background:rgba(8,28,43,.6);backdrop-filter:blur(3px);-we
 .app-toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Transitions de page (navigateurs compatibles) */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 
 /* ---------- 2) MOBILE : INTERFACE APPLICATION ---------- */
 @media (max-width:760px){
   html{scroll-padding-top:calc(var(--ap-top) + var(--ap-safe-t) + 14px);-webkit-text-size-adjust:100%}
   *{-webkit-tap-highlight-color:transparent}
-  body{background:var(--ap-bg);color:var(--ap-ink);font-size:15px;line-height:1.55;padding-bottom:0;overscroll-behavior-y:none}
+  body{background:var(--ap-bg);color:var(--ap-ink);font-size:15px;line-height:1.55;padding-bottom:0}
   .container{width:min(100% - 32px,680px);max-width:none}
   .app-only{display:block}
   .app-tabbar{display:grid}
@@ -134,7 +132,7 @@ dialog.sheet::backdrop{background:rgba(8,28,43,.6);backdrop-filter:blur(3px);-we
   .header{
     position:sticky;top:0;z-index:100;padding-top:var(--ap-safe-t);
     background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
-    border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s;view-transition-name:appbar;
+    border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s;
   }
   .header.is-scrolled{border-bottom-color:var(--ap-line);box-shadow:0 6px 18px rgba(15,44,63,.06)}
   .header .container.nav{width:100%;max-width:none;height:var(--ap-top);min-height:var(--ap-top);padding:0 12px;display:flex;align-items:center;gap:10px}
@@ -159,7 +157,7 @@ dialog.sheet::backdrop{background:rgba(8,28,43,.6);backdrop-filter:blur(3px);-we
     height:calc(var(--ap-tab) + var(--ap-safe-b));padding:6px 4px var(--ap-safe-b);
     background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     border-top:1px solid var(--ap-line);box-shadow:0 -8px 26px rgba(15,44,63,.08);
-    transition:transform .22s ease;view-transition-name:tabbar;
+    transition:transform .22s ease;
   }
   body.kbd-open .app-tabbar{transform:translateY(110%)}
   .tab-item,.tab-fab{
@@ -473,7 +471,6 @@ dialog.sheet::backdrop{background:rgba(8,28,43,.6);backdrop-filter:blur(3px);-we
 @media (prefers-reduced-motion:reduce){
   dialog.sheet[open]{animation:none}
   .app-tabbar,.app-toast,.app-title{transition:none}
-  @view-transition{navigation:none}
 }
 
 .star-picker{position:relative}
@@ -530,3 +527,11 @@ dialog.sheet::backdrop{background:rgba(8,28,43,.6);backdrop-filter:blur(3px);-we
   .more-quick a{font-size:13.5px;font-weight:800;color:#0f2c3f}
   .more-row[aria-current=page] .more-tx strong{color:#0878ad}
 }
+
+/* v12.3 — défilement : ni html ni body ne doivent devenir des conteneurs de scroll */
+html,body{overflow-x:visible!important;overflow-y:visible!important;height:auto!important;min-height:0}
+@supports (overflow:clip){body{overflow-x:clip!important}}
+html{scroll-behavior:auto}
+
+/* Carrousels : le glissement vertical reste toujours au défilement de la page */
+.app-carousel,.home-review-grid,.chips{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
